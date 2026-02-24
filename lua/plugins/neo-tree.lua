@@ -13,10 +13,13 @@ return {
             },
           },
         },
+        git = {
+          ignore = false,
+        },
       })
       vim.keymap.set("n", "<C-v>", ":NvimTreeToggle<CR>", {})
       vim.keymap.set("n", "<C-y>", ":NvimTreeFindFile<CR>", {})
-      vim.keymap.set("n", "<C-r>", ":NvimTreeRefresh<CR>", {})
+      vim.keymap.set("n", "<Leader-r>", ":NvimTreeRefresh<CR>", {})
     end,
   },
   -- {

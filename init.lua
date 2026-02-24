@@ -1,36 +1,36 @@
 -- lazy nvim - a nvim plugin installer
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"https://github.com/folke/lazy.nvim.git",
-		"--branch=stable", -- latest stable release
-		lazypath,
-	})
+  vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "https://github.com/folke/lazy.nvim.git",
+    "--branch=stable", -- latest stable release
+    lazypath,
+  })
 end
 vim.opt.rtp:prepend(lazypath)
 vim.o.updatetime = 700
 
 vim.api.nvim_create_autocmd("CursorHold", {
-	callback = function()
-		-- Only show the diagnostic if there's not already one open
-		if not vim.b.diagnostics_float_open then
-			vim.diagnostic.open_float(nil, {
-				focusable = false,
-				close_events = { "CursorMoved", "InsertEnter", "BufLeave" },
-				scope = "cursor",
-			})
-			vim.b.diagnostics_float_open = true
-		end
-	end,
+  callback = function()
+    -- Only show the diagnostic if there's not already one open
+    if not vim.b.diagnostics_float_open then
+      vim.diagnostic.open_float(nil, {
+        focusable = false,
+        close_events = { "CursorMoved", "InsertEnter", "BufLeave" },
+        scope = "cursor",
+      })
+      vim.b.diagnostics_float_open = true
+    end
+  end,
 })
 
 vim.api.nvim_create_autocmd({ "CursorMoved", "InsertEnter", "BufLeave" }, {
-	callback = function()
-		vim.b.diagnostics_float_open = false
-	end,
+  callback = function()
+    vim.b.diagnostics_float_open = false
+  end,
 })
 
 require("vim-options")
@@ -69,7 +69,7 @@ vim.keymap.set({ "v" }, "<leader>Y", '"+y')
 vim.keymap.set({ "v" }, "<leader>P", '"+p')
 
 -- resize window
-vim.keymap.set("n", "=", [[<cmd>vertical resize +5<cr>]]) -- make the window biger vertically
-vim.keymap.set("n", "-", [[<cmd>vertical resize -5<cr>]]) -- make the window smaller vertically
+vim.keymap.set("n", "=", [[<cmd>vertical resize +5<cr>]])   -- make the window biger vertically
+vim.keymap.set("n", "-", [[<cmd>vertical resize -5<cr>]])   -- make the window smaller vertically
 vim.keymap.set("n", "+", [[<cmd>horizontal resize +5<cr>]]) -- make the window bigger horizontally by pressing shift and =
 vim.keymap.set("n", "_", [[<cmd>horizontal resize -5<cr>]]) -- make the window smaller horizontally by pressing shift and -
